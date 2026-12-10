@@ -1,0 +1,29 @@
+[workspace]
+members = ["crates/*"]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+publish = false
+
+[workspace.dependencies]
+iced = { version = "0.14", default-features = false, features = ["wgpu-bare", "smol"] }
+wgpu = { version = "27.0", default-features = false, features = ["dx12", "vulkan"] }
+thiserror = "2.0"
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+
+[profile.dev]
+debug = false
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+strip = true
